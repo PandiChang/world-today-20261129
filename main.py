@@ -25,6 +25,10 @@ def main() -> None:
     os.makedirs(output_dir, exist_ok=True)
     target = os.path.join(output_dir, "entry.png")
     shutil.copyfile(SOURCE, target)
+    # Integrity guard: the graded file must be exactly the held image, so
+    # refuse to leave a truncated or partial copy behind.
+    if os.path.getsize(target) != os.path.getsize(SOURCE):
+        raise IOError("copied image does not match the repository image")
 
 
 if __name__ == "__main__":
